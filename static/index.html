@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SportIQ-OS | Intelligent Community Sports Infrastructure</title>
+  
+  <!-- Modern Fonts & Icons -->
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Top Header & Live Telemetry Strip -->
+  <header>
+    <div class="header-container">
+      <div class="brand-logo">
+        <div class="brand-icon">⚡</div>
+        <div>
+          <div class="brand-title">SportIQ<span style="color: var(--emerald-glow);">-OS</span></div>
+        </div>
+        <span class="brand-tag">v2.0 PROD • SIH CHAMPION</span>
+      </div>
+
+      <!-- Real-Time Global Telemetry Strip -->
+      <div class="telemetry-strip">
+        <div class="telemetry-item">
+          <span class="pulse-dot" id="live-node-pulse"></span>
+          <span style="color: var(--text-secondary);">Core:</span>
+          <strong id="system-status-badge" style="color: var(--emerald-glow);">ONLINE</strong>
+        </div>
+        <div class="telemetry-item">
+          <span style="color: var(--text-secondary);">Power:</span>
+          <strong id="top-bar-power">14.8 kW</strong>
+          <span id="top-bar-saved" class="badge" style="background: rgba(16, 185, 129, 0.2); color: var(--emerald-glow);">-34% ECO</span>
+        </div>
+        <div class="telemetry-item">
+          <span style="color: var(--text-secondary);">Crowd CSI:</span>
+          <strong id="top-bar-csi" style="color: var(--emerald-glow);">0.32 (SAFE)</strong>
+        </div>
+        <div class="telemetry-item">
+          <span style="color: var(--text-secondary);">Gini Equity:</span>
+          <strong id="top-bar-equity" style="color: var(--violet-glow);">0.89 / 1.0</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <div class="nav-tabs-wrapper">
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-tab="tab-booking">
+        <i data-lucide="calendar"></i> 1. Smart Booking & DEI Engine
+      </button>
+      <button class="tab-btn" data-tab="tab-safety">
+        <i data-lucide="shield-check"></i> 2. Safety & Crowd Vision AI
+      </button>
+      <button class="tab-btn" data-tab="tab-energy">
+        <i data-lucide="zap"></i> 3. JouleSaver Energy Hub
+      </button>
+      <button class="tab-btn" data-tab="tab-weather">
+        <i data-lucide="cloud-rain"></i> 4. Weather Ingress Radar
+      </button>
+      <button class="tab-btn" data-tab="tab-audit">
+        <i data-lucide="scale"></i> 5. Municipal Gini Audit
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content Areas -->
+  <main class="main-content">
+
+    <!-- ================= TAB 1: SMART BOOKING & DEI ================= -->
+    <section id="tab-booking" class="tab-pane active">
+      <div class="grid-aside-main">
+        
+        <!-- Left Column: Persona Selector & Affirmative Action Badge -->
+        <aside>
+          <div class="glass-card persona-selector">
+            <h3 style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 0.4rem;">Select Active Persona</h3>
+            <p style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 1.2rem;">
+              Simulate how our Gini Engine dynamically recalculates priority & anti-monopoly rules.
+            </p>
+
+            <div id="persona-list">
+              <!-- Dynamically populated via JS -->
+            </div>
+
+            <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(255, 255, 255, 0.03); border-radius: 10px; border: 1px solid var(--border-subtle);">
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; margin-bottom: 0.4rem;">DEI Priority Multiplier</div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span id="active-persona-dei" class="badge badge-student">STUDENT (1.35x)</span>
+                <span id="active-persona-reliability" style="font-size: 0.82rem; font-family: var(--font-mono); color: var(--emerald-glow);">100% Check-in</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7-Day Demand AI Widget -->
+          <div class="glass-card" style="padding: 1.2rem; margin-top: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+              <h4 style="font-family: var(--font-heading); font-size: 0.95rem;">AI Demand Forecaster</h4>
+              <span class="badge" style="background: rgba(16, 185, 129, 0.15); color: var(--emerald-glow);">LightGBM</span>
+            </div>
+            <div style="height: 160px; width: 100%;">
+              <canvas id="demandForecastMiniChart"></canvas>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.5rem; text-align: center;">
+              Peak congestion predicted at 18:00 - 20:00 (88% load)
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Column: Interactive Time Slot Marketplace -->
+        <div>
+          <div class="glass-card" style="padding: 1.5rem; margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+              <div>
+                <h2 style="font-family: var(--font-heading); font-size: 1.4rem;">Central Municipal Sports Complex</h2>
+                <p style="font-size: 0.82rem; color: var(--text-secondary);">4 Indoor Badminton Courts • 1 FIFA AstroTurf • 2 Clay Tennis Courts</p>
+              </div>
+              <div style="display: flex; gap: 0.6rem;">
+                <span class="badge" style="background: rgba(16, 185, 129, 0.15); color: var(--emerald-glow); padding: 6px 12px;">🌱 Net-Zero Relays</span>
+                <span class="badge" style="background: rgba(139, 92, 246, 0.15); color: var(--violet-glow); padding: 6px 12px;">♿ PwD Accessible</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slots Grid -->
+          <div id="slots-grid" class="grid-3">
+            <!-- Populated via JavaScript -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: SAFETY & CROWD VISION AI ================= -->
+    <section id="tab-safety" class="tab-pane">
+      <div class="grid-4" style="margin-bottom: 1.5rem;">
+        <div class="glass-card metric-box">
+          <div class="metric-label">Fused Headcount Estimate</div>
+          <div class="metric-val" id="metric-headcount">28 <span style="font-size: 1rem; color: var(--text-muted);">/ 80 Max</span></div>
+          <div class="metric-sub" id="metric-headcount-sub">Bayesian Multi-Sensor Fusion</div>
+        </div>
+        <div class="glass-card metric-box">
+          <div class="metric-label">Crowd Safety Index (CSI)</div>
+          <div class="metric-val" id="metric-csi" style="color: var(--emerald-glow);">0.35</div>
+          <div class="metric-sub" id="metric-csi-tier">TIER 1: SAFE OPERATIONS</div>
+        </div>
+        <div class="glass-card metric-box">
+          <div class="metric-label">Ingress Gate Status</div>
+          <div class="metric-val" id="metric-gate" style="color: var(--emerald-glow); font-size: 1.3rem;">UNLOCKED</div>
+          <div class="metric-sub">Zero Bottleneck Detected</div>
+        </div>
+        <div class="glass-card metric-box">
+          <div class="metric-label">Spatial Density</div>
+          <div class="metric-val" id="metric-density">18.5 <span style="font-size: 1rem; color: var(--text-muted);">m²/person</span></div>
+          <div class="metric-sub" style="color: var(--emerald-glow);">Exceeds Safe Margin (12 m²)</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Live YOLOv8 Camera Feed Simulator -->
+        <div class="glass-card" style="padding: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3 style="font-family: var(--font-heading); font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem;">
+              <i data-lucide="video" style="color: var(--emerald-glow);"></i> Live Edge Vision Stream (YOLOv8-Lite)
+            </h3>
+            <span class="badge" style="background: rgba(239, 68, 68, 0.2); color: var(--crimson-glow); animation: pulse-ring 1.5s infinite;">REC • 5 FPS</span>
+          </div>
+
+          <div class="video-stream-container">
+            <div class="cctv-hud">CAM-01 • MAIN ENTRY & TURF PERIMETER | PRIVACY: IN-MEMORY ONLY</div>
+            <canvas id="cctvCanvas" class="video-overlay-canvas" width="640" height="340"></canvas>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.8rem;">
+            <span>Inference Time: <strong style="color: var(--emerald-glow);">4.2 ms</strong></span>
+            <span>Target: <strong style="color: var(--text-primary);">Person Bounding Boxes</strong></span>
+            <span>GDPR/DPDP: <strong style="color: var(--emerald-glow);">Zero Frames Stored</strong></span>
+          </div>
+        </div>
+
+        <!-- 4-Tier Automated Response State Machine -->
+        <div class="glass-card" style="padding: 1.5rem;">
+          <h3 style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 1rem;">4-Tier Automated Safety Protocol</h3>
+          
+          <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+            <div id="tier-card-1" style="padding: 1rem; border-radius: 10px; background: rgba(16, 185, 129, 0.1); border: 1px solid var(--emerald-glow);">
+              <div style="display: flex; justify-content: space-between; font-weight: 700; color: var(--emerald-glow); font-size: 0.88rem;">
+                <span>TIER 1 (CSI &lt; 0.65): NORMAL</span>
+                <span class="badge" style="background: var(--emerald-glow); color: #042f2e;">ACTIVE</span>
+              </div>
+              <p style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.3rem;">All check-in turnstiles free flow. Lighting & HVAC run on standard scheduled relays.</p>
+            </div>
+
+            <div id="tier-card-2" style="padding: 1rem; border-radius: 10px; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); opacity: 0.6;">
+              <div style="display: flex; justify-content: space-between; font-weight: 700; color: var(--amber-glow); font-size: 0.88rem;">
+                <span>TIER 2 (CSI 0.65 - 0.80): ADVISORY</span>
+                <span class="badge badge-prime">STANDBY</span>
+              </div>
+              <p style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.3rem;">Digital warning displays light up in reception. Standby queues alerted of peak volume.</p>
+            </div>
+
+            <div id="tier-card-3" style="padding: 1rem; border-radius: 10px; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); opacity: 0.6;">
+              <div style="display: flex; justify-content: space-between; font-weight: 700; color: #f97316; font-size: 0.88rem;">
+                <span>TIER 3 (CSI 0.81 - 0.92): INGRESS SOFT-LOCK</span>
+                <span class="badge" style="background: rgba(249, 115, 22, 0.2); color: #f97316;">AUTOMATED</span>
+              </div>
+              <p style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.3rem;">QR gates throttle entry. Non-playing spectators restricted to external buffer.</p>
+            </div>
+
+            <div id="tier-card-4" style="padding: 1rem; border-radius: 10px; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); opacity: 0.6;">
+              <div style="display: flex; justify-content: space-between; font-weight: 700; color: var(--crimson-glow); font-size: 0.88rem;">
+                <span>TIER 4 (CSI &gt; 0.92): HARD LOCK & DISPATCH</span>
+                <span class="badge badge-power">CRITICAL</span>
+              </div>
+              <p style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.3rem;">Turnstiles hard-locked. Floodlights pulse amber warning. Immediate reroute dispatches.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: JOULESAVER ENERGY HUB ================= -->
+    <section id="tab-energy" class="tab-pane">
+      <div class="grid-4" style="margin-bottom: 1.5rem;">
+        <div class="glass-card metric-box">
+          <div class="metric-label">Active Power Draw</div>
+          <div class="metric-val" id="energy-current-kw">9.8 <span style="font-size: 1rem; color: var(--text-muted);">kW</span></div>
+          <div class="metric-sub" style="color: var(--emerald-glow);">Baseline was 14.8 kW</div>
+        </div>
+        <div class="glass-card metric-box">
+          <div class="metric-label">Instant Energy Saved</div>
+          <div class="metric-val" id="energy-saved-pct" style="color: var(--emerald-glow);">33.8%</div>
+          <div class="metric-sub">JouleSaver Micro-Dimmer Active</div>
+        </div>
+        <div class="glass-card metric-box">
+          <div class="metric-label">Cumulative Energy Abated</div>
+          <div class="metric-val" id="energy-cum-kwh">144.9 <span style="font-size: 1rem; color: var(--text-muted);">kWh</span></div>
+          <div class="metric-sub">₹1,231.65 Cost Saved</div>
+        </div>
+        <div class="glass-card metric-box">
+          <div class="metric-label">CO2 Offset Equivalent</div>
+          <div class="metric-val" id="energy-co2-kg" style="color: var(--cyan-glow);">118.8 <span style="font-size: 1rem; color: var(--text-muted);">kg CO₂</span></div>
+          <div class="metric-sub">5.6 Mature Trees Planted</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Power Comparison Real-Time Chart -->
+        <div class="glass-card" style="padding: 1.5rem;">
+          <h3 style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 1rem;">Power Load Profile: Baseline vs. JouleSaver AI</h3>
+          <div style="height: 280px; width: 100%;">
+            <canvas id="energyComparisonChart"></canvas>
+          </div>
+        </div>
+
+        <!-- IoT Physical Relay & Dimmer Telemetry -->
+        <div class="glass-card" style="padding: 1.5rem;">
+          <h3 style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 1rem;">Autonomous IoT Relay Status</h3>
+
+          <div style="display: flex; flex-direction: column; gap: 0.9rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.85rem; background: rgba(255, 255, 255, 0.03); border-radius: 8px;">
+              <div>
+                <div style="font-weight: 700; font-size: 0.9rem;">Court Floodlight Bank #1 (Main)</div>
+                <div style="font-size: 0.75rem; color: var(--text-secondary);">Solid State Relay 230V • Lux Step: <span id="relay-lux-val" style="color: var(--emerald-glow);">65%</span></div>
+              </div>
+              <span id="relay-status-1" class="badge" style="background: rgba(16, 185, 129, 0.2); color: var(--emerald-glow);">ENGAGED</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.85rem; background: rgba(255, 255, 255, 0.03); border-radius: 8px;">
+              <div>
+                <div style="font-weight: 700; font-size: 0.9rem;">Court Floodlight Bank #2 (Auxiliary)</div>
+                <div style="font-size: 0.75rem; color: var(--text-secondary);">De-energized during off-peak daylight</div>
+              </div>
+              <span id="relay-status-2" class="badge" style="background: rgba(255, 255, 255, 0.1); color: var(--text-muted);">SHED / OFF</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.85rem; background: rgba(255, 255, 255, 0.03); border-radius: 8px;">
+              <div>
+                <div style="font-weight: 700; font-size: 0.9rem;">Indoor Arena HVAC Inverter</div>
+                <div style="font-size: 0.75rem; color: var(--text-secondary);">Dynamic thermal load: 23.5°C setpoint</div>
+              </div>
+              <span id="relay-status-3" class="badge" style="background: rgba(16, 185, 129, 0.2); color: var(--emerald-glow);">ECO-CYCLE</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.85rem; background: rgba(255, 255, 255, 0.03); border-radius: 8px;">
+              <div>
+                <div style="font-weight: 700; font-size: 0.9rem;">Aquatic Arena Heat Pump</div>
+                <div style="font-size: 0.75rem; color: var(--text-secondary);">Solar pre-heated cycle active</div>
+              </div>
+              <span id="relay-status-4" class="badge" style="background: rgba(16, 185, 129, 0.2); color: var(--emerald-glow);">ENGAGED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: WEATHER RADAR & AUTO-REROUTE ================= -->
+    <section id="tab-weather" class="tab-pane">
+      <div class="grid-aside-main">
+        <div class="glass-card" style="padding: 1.5rem;">
+          <h3 style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 1rem;">Doppler Weather Telemetry</h3>
+          
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div style="padding: 1rem; background: rgba(255, 255, 255, 0.03); border-radius: 10px;">
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Condition</div>
+              <div id="weather-condition-text" style="font-size: 1.2rem; font-weight: 800; color: var(--text-primary);">Partly Cloudy</div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; padding: 0.75rem; border-bottom: 1px solid var(--border-subtle);">
+              <span style="color: var(--text-secondary);">Surface Temp:</span>
+              <strong id="weather-temp-val">28.5°C</strong>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; padding: 0.75rem; border-bottom: 1px solid var(--border-subtle);">
+              <span style="color: var(--text-secondary);">Precipitation Probability:</span>
+              <strong id="weather-rain-prob" style="color: var(--cyan-glow);">10%</strong>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; padding: 0.75rem; border-bottom: 1px solid var(--border-subtle);">
+              <span style="color: var(--text-secondary);">Rainfall Rate:</span>
+              <strong id="weather-rain-rate">0.0 mm/hr</strong>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; padding: 0.75rem;">
+              <span style="color: var(--text-secondary);">Outdoor Court Status:</span>
+              <strong id="weather-court-status" style="color: var(--emerald-glow);">SAFE / PLAYABLE</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weather Migration Live Showcase -->
+        <div class="glass-card" style="padding: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem;">
+            <h3 style="font-family: var(--font-heading); font-size: 1.2rem;">Autonomous Outdoor-to-Indoor Migration Engine</h3>
+            <span class="badge" style="background: rgba(6, 182, 212, 0.2); color: var(--cyan-glow);">Radar Synchronized</span>
+          </div>
+
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+            When Doppler radar detects precipitation &gt; 70% within a 30-minute arrival window, SportIQ-OS automatically scans indoor capacity and pushes an instant 1-tap migration pass to outdoor players.
+          </p>
+
+          <div id="weather-migration-card" style="padding: 1.5rem; background: rgba(255, 255, 255, 0.02); border: 1px dashed var(--border-subtle); border-radius: 12px; text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">☀️</div>
+            <h4 style="font-family: var(--font-heading); font-size: 1.05rem;">No Active Severe Weather Warnings</h4>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.3rem;">
+              All outdoor AstroTurf and tennis matches proceeding under normal conditions.
+            </p>
+            <p style="font-size: 0.75rem; color: var(--emerald-glow); margin-top: 0.6rem;">
+              (Use the Judge Control Bar at bottom-right to simulate a Monsoon Storm surge!)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 5: MUNICIPAL GINI AUDIT HUB ================= -->
+    <section id="tab-audit" class="tab-pane">
+      <div class="grid-4" style="margin-bottom: 1.5rem;">
+        <div class="glass-card metric-box">
+          <div class="metric-label">Lorenz Gini Equity Index</div>
+          <div class="metric-val" id="audit-gini-score" style="color: var(--violet-glow);">0.11 <span style="font-size: 1rem; color: var(--text-muted);">(0.89 Fair)</span></div>
+          <div class="metric-sub" style="color: var(--emerald-glow);">Top 5% Municipal Tier</div>
+        </div>
+        <div class="glass-card metric-box">
+          <div class="metric-label">Student Subsidized Slots</div>
+          <div class="metric-val" id="audit-student-count">42%</div>
+          <div class="metric-sub">Exceeds 30% Mandate</div>
+        </div>
+        <div class="glass-card metric-box">
+          <div class="metric-label">Safe-Hour Women Quota</div>
+          <div class="metric-val" id="audit-women-count">28%</div>
+          <div class="metric-sub" style="color: var(--emerald-glow);">100% Ring-Fence Filled</div>
+        </div>
+        <div class="glass-card metric-box">
+          <div class="metric-label">Monopolizer Cooldowns</div>
+          <div class="metric-val" id="audit-cooldown-count" style="color: var(--amber-glow);">7</div>
+          <div class="metric-sub">Hoarding Bots Blocked</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Lorenz Equity Curve Chart -->
+        <div class="glass-card" style="padding: 1.5rem;">
+          <h3 style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 1rem;">Lorenz Curve (Democratic Slot Distribution)</h3>
+          <div style="height: 280px; width: 100%;">
+            <canvas id="lorenzCurveChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Cryptographic Audit Ledger -->
+        <div class="glass-card" style="padding: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3 style="font-family: var(--font-heading); font-size: 1.1rem;">Immutable Public Allocation Ledger</h3>
+            <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 4px 10px;" onclick="exportAuditReport()">
+              <i data-lucide="download"></i> Export PDF
+            </button>
+          </div>
+
+          <div id="audit-ledger-list" style="display: flex; flex-direction: column; gap: 0.75rem; max-height: 290px; overflow-y: auto;">
+            <!-- Populated via JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- Dynamic QR Pass Modal -->
+  <div id="qrModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3 style="font-family: var(--font-heading); font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
+          <i data-lucide="check-circle" style="color: var(--emerald-glow);"></i> Booking Confirmed
+        </h3>
+        <button onclick="closeModal('qrModal')" style="background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.2rem;">✕</button>
+      </div>
+
+      <div style="text-align: center; padding: 1.5rem; background: rgba(0, 0, 0, 0.4); border-radius: 12px; margin-bottom: 1rem;">
+        <div id="modal-qr-holder" style="background: white; padding: 1rem; width: 180px; height: 180px; margin: 0 auto 1rem auto; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+          📱
+        </div>
+        <div id="modal-qr-token" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--emerald-glow); font-weight: 700;">SPORTIQ-PRIYA-1800-SECURE-PASS</div>
+        <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.3rem;">Dynamic TOTP Code (Auto-refreshes every 30s)</div>
+      </div>
+
+      <div style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.2rem;">
+        <div><strong>Facility:</strong> Central Municipal Sports Complex</div>
+        <div><strong>Court:</strong> <span id="modal-court-name">Indoor Badminton Court #2</span></div>
+        <div><strong>Time:</strong> <span id="modal-time-slot">18:00 - 19:00</span></div>
+        <div><strong>DEI Priority Score:</strong> <span id="modal-psi-score" style="color: var(--emerald-glow); font-weight: 700;">0.88 (Verified)</span></div>
+        <div><strong>Automated IoT Action:</strong> <span style="color: var(--emerald-glow);">Court floodlights scheduled at 18:00</span></div>
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%;" onclick="closeModal('qrModal')">Done & Return to Console</button>
+    </div>
+  </div>
+
+  <!-- Rejection / Cooldown Modal -->
+  <div id="cooldownModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="text-align: center; margin-bottom: 1rem;">
+        <div style="font-size: 3rem; margin-bottom: 0.5rem;">🛡️</div>
+        <h3 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--amber-glow);">Anti-Monopoly Policy Active</h3>
+      </div>
+      <p id="cooldown-reason" style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; text-align: center; margin-bottom: 1.5rem;">
+        You have already booked 2 peak slots this week. To ensure fair community access for all citizens, prime weekend evening slots are on cooldown.
+      </p>
+      <div style="padding: 1rem; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 10px; font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 1.2rem;">
+        💡 <strong>Recommended:</strong> Book an off-peak afternoon slot (11:00 or 16:00) or join the Standby Waitlist.
+      </div>
+      <button class="btn btn-secondary" style="width: 100%;" onclick="closeModal('cooldownModal')">Understood</button>
+    </div>
+  </div>
+
+  <!-- ================= FLOATING JUDGE DEMO CONTROL BAR ================= -->
+  <div class="judge-demo-bar">
+    <div class="judge-bar-title">
+      <span>⚡ JUDGE INTERACTIVE DEMO DOCK</span>
+      <span style="font-size: 0.7rem; color: var(--text-muted);">ONE-TAP SIMULATION</span>
+    </div>
+    <div class="judge-actions">
+      <button class="judge-btn" id="btn-demo-crowd" onclick="triggerCrowdSurgeDemo()">
+        🚨 Surge Crowd (Overcrowd)
+      </button>
+      <button class="judge-btn" id="btn-demo-storm" onclick="triggerStormDemo()">
+        🌧️ Monsoon Storm Reroute
+      </button>
+      <button class="judge-btn" id="btn-demo-energy" onclick="triggerEnergyToggleDemo()">
+        💡 JouleSaver ECO Mode
+      </button>
+      <button class="judge-btn" id="btn-demo-reset" onclick="resetDemoState()">
+        🔄 Reset State
+      </button>
+    </div>
+  </div>
+
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
